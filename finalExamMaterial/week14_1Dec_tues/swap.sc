@@ -22,6 +22,10 @@ def swap(nums: ZS, pos1: Z, pos2: Z): Unit = {
   nums(pos2) = temp
 
   //how to write contract?
+
+  var temp: Z = nums(pos1)
+  nums(pos1) = nums(pos2)
+  nums(pos2) = temp
 }
 
 ///////////////////////////

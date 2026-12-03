@@ -25,7 +25,6 @@ def mult(x: Z, y: Z): Z = {
       total == x*i,
       i <= y
     )
-
     //assume the invariant(s) are true here
 
     total = total + x
