@@ -38,6 +38,23 @@ def mult(x: Z, y: Z): Z = {
     return sum
 }
 
+/*
+
+Use induction to prove that multRec(x, y) terminates for all 
+nonnegative integers y (y >= 0)
+
+-Base case. We must prove that multRec (x, y) terminates at y == 0 (the smallest integer in our domain)
+We immediately return in this case, so the function terminates.
+
+-Inductive step. We assume the inductive hypothesis that: multRec(x, k) 
+terminates for some fixed k >= 0. We must prove that multRec(x, k+1) terminates.
+We would go into the else branch, since k+1 is >= 1. The recursive call would be multRec(x, (k+1)-1),
+which is really multRec(x, k), which terminates from our inductive hypothesis. 
+The function then returns, so we terminate here as well.
+
+*/
+
+
 def multRec(x: Z, y: Z): Z = {
     Contract(
         Requires(y >= 0),

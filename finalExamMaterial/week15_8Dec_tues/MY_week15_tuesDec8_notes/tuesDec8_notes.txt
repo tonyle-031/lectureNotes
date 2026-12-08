@@ -28,7 +28,7 @@ Global variables and global invariants.
 
 
 - GLOBAL INVARIANTS specify constraints about global variables
-    --> global invariants  must be true initially
+    --> global invariants  *must be true initially*
 
     --> global invariants become both a precondition and a postcondition
     for all functions
@@ -57,22 +57,29 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >= 0
 
 --> setAge precondition?
+    a >= 0
 
 --> setAge postcondition?
+    age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+        make sure the parameters don't violate the invariants
 
     - Modifies: list any global variables that are changed
+        say if a global variable has changed
 
     - Ensures: describe impact of function on global variables
         Use In(globalVariable) to reference global variable
         value at beginning of function
+
+        describe how each global variable changes by the end of a function
 
 
 
@@ -157,26 +164,47 @@ Functions:
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
 
+        NO, this would violate the rotate global invariant.
+
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+
+        YES (fanOn() should be set to true)
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
 
+        NO (you can only move sequentially)
+
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+
+        YES 
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
 
+        NO, it's already in that rotation state.
+
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+
+        NO, it's already in that speed state.
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
 
+        NO, this would violate our global invariant of curSpeed.
+
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+    
+        YES, (fan should be set as off.)
 
 
 
 setSpeed(speed: Z) preconditions?
+    difference between speed and curSpeed should be 1.
+    speed needs to be between the values of 0 and 5.
+    rotateOn -> speed >= 3
 
 
     postconditions?
+
+        describe how we are changing curSpeed == speed
 
 ///////////////////////////
 

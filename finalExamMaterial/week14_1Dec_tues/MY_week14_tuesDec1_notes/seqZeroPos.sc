@@ -12,8 +12,7 @@ def makePosZero(seq: ZS, pos: Z): Unit = {
     Modifies(seq),
     Ensures(
       seq(pos) == 0,
-      All(0 until pos) (k => (seq(k) == In(seq)(k))),
-      All(pos+1 until seq.size) (k => (seq(k) == In(seq)(k)))
+      
     )
   )
 
