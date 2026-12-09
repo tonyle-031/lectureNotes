@@ -54,7 +54,6 @@ The function then returns, so we terminate here as well.
 
 */
 
-
 def multRec(x: Z, y: Z): Z = {
     Contract(
         Requires(y >= 0),
