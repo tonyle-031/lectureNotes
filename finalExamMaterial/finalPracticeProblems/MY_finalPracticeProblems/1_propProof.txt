@@ -13,9 +13,8 @@ Proof(
     9 ( r ) by ImplyE(1, 8),
     10 ( s ) by ImplyE(2, 9),
     11 ( F ) by NegE(10, 5),
-    12 ( !p ) by BottomE(9),
   ),
-  13 ( !p ) by NegI(6)
+  12 ( !p ) by NegI(6)
 
   //COMPLETE THE PROOF
 )

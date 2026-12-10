@@ -13,9 +13,16 @@ def mult(x: Z, y: Z): Z = {
 
     //measure of work? (how many more iterations left?)
     //initially?
+
+        // We need to perform 'y' iterations.
+
     //after 1 iteration?
 
+        // We need to perform 'y-1' iterations.
+
     //in general?
+
+        // y - count.
 
     while (count < y) {
         Invariant(
@@ -31,8 +38,12 @@ def mult(x: Z, y: Z): Z = {
         //measure should decrease with each iteration
             //does it?
 
+            // Yes, y-count gets 1 smaller for each iteration.
+
         //when I have no work left, then my loop should be done
             //is it?
+
+            // Yes, y-count == 0 -> y == count, loop condition would be false.
     }
 
     return sum
@@ -83,7 +94,7 @@ def collatz(n: Z): Z = {
     )
 
     //what if n is 52?
-    //cur = ?
+    //cur = ? -> 52-> 26 -> 13 -> 40 -> 20 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1
 
     var cur: Z = n
     while (cur > 1) {

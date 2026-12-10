@@ -5,13 +5,41 @@ def addToNeg(a: ZS, pos: Z): Unit = {
     Contract(
         //COMPLETE THE FUNCTION CONTRACT
 
+        Contract (
+            Requires(pos >= 0, pos < a.size),
+            Modifies(a),
+            Ensures(
+                // describe what does change
+                All(pos until a.size) (k => In(a)(k) < 0 -> a(k) == In(a)(k) + 1)
+
+                // describe what does not change.
+                All(pos until a.size) (k => In(a)(k) >= 0 -> a(k) == In(a)(k))
+                All(0 until pos) (k => a(k) == In(a)(k))
+            )
+        )
+
     )
     var i: Z = pos
 
     while (i < a.size) {
         Invariant(
             //COMPLETE THE LOOP INVARIANT BLOCK
+            Modifies(i, a),
+            
+            // bound the loop counter.
+            i >= pos,
+            i <= a.size,
+            
+            // We declare that our sequence is a fixed size.
+            a.size == In(a).size
 
+            // Describe what has changed.
+            All(pos until i) (k => In(a)(k) < 0 -> a(k) == In(a)(k) + 1)
+
+            // Describe what has not changed.
+            All(pos until i) (k => In(a)(k) >= 0 -> a(k) == In(a)(k))
+            All(0 until pos) (k => a(k) == In(a)(k))
+            All(i until a.size) (k => a(k) == In(a)(k))
         )
 
         if (a(i) < 0) {
